@@ -1,0 +1,81 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-trello"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Trello cards subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-trello"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "trello.card/list",
+  "trello.card/get",
+  "trello.card/schema",
+  "trello.card/create",
+  "trello.card/update",
+  "trello.card/status",
+  "health/check",
+]
+subject_kinds = ["trello.card"]
+
+[[env]]
+key = "TRELLO_KEY"
+description = "Trello API key."
+required = true
+
+[[env]]
+key = "TRELLO_TOKEN"
+description = "Trello API token."
+required = true
+sensitive = true
+
+[[env]]
+key = "TRELLO_BOARD_ID"
+description = "Default Trello board id used for list calls."
+required = true
+
+[[env]]
+key = "TRELLO_LIST_ID"
+description = "Default Trello list id used for created cards."
+required = true
+
+[[env]]
+key = "TRELLO_BASE_URL"
+description = "Trello API base URL. Defaults to 'https://api.trello.com/1'."
+required = false
+
+[[env]]
+key = "TRELLO_READY_LIST_ID"
+description = "Optional list id mapped to Animus ready status."
+required = false
+
+[[env]]
+key = "TRELLO_IN_PROGRESS_LIST_ID"
+description = "Optional list id mapped to Animus in-progress status."
+required = false
+
+[[env]]
+key = "TRELLO_BLOCKED_LIST_ID"
+description = "Optional list id mapped to Animus blocked status."
+required = false
+
+[[env]]
+key = "TRELLO_DONE_LIST_ID"
+description = "Optional list id mapped to Animus done status."
+required = false
+
+[[env]]
+key = "TRELLO_CANCELLED_LIST_ID"
+description = "Optional list id mapped to Animus cancelled status."
+required = false
